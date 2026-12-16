@@ -5,6 +5,17 @@ command audits a single page, or a section of related pages such as a report in 
 produces a shareable report: an at-a-glance panel, the top 5 fixes with severity and effort,
 and a section for each review.
 
+> **Disclaimer:** This is a personal project. It isn't affiliated with, endorsed by or
+> sponsored by the Government of Canada. The skills draw on publicly available Government of
+> Canada policies, standards and guidance, listed in [REFERENCES.md](REFERENCES.md). Reports
+> they produce are a starting point for review by a person, not an official assessment.
+>
+> **Avis :** Ce projet est personnel. Il n'est ni affilié au gouvernement du Canada, ni
+> approuvé ou commandité par celui-ci. Les compétences s'appuient sur des politiques, des
+> normes et des lignes directrices du gouvernement du Canada accessibles au public, énumérées
+> dans [REFERENCES.md](REFERENCES.md). Les rapports produits sont un point de départ pour un
+> examen par une personne, et non une évaluation officielle.
+
 ## What's in the suite
 
 | Skill | What it does |
@@ -15,9 +26,9 @@ and a section for each review.
 | `canada-ca-service-experience` | Follows each service task (learn, sign in, apply, update, check status, contact) to where it starts, and shows where the friction is, with page fixes and service fixes. |
 | `canada-ca-writer` | Content review against the Canada.ca Content Style Guide, with measured sentence lengths. |
 | `canada-ca-seo` | Title, description, keywords and structured data, or one table of proposed descriptions for a whole section. |
-| `canada-ca-bilingual-audit` | English and French parity, link language, outdated content, French clarity, page by page or across a section. |
+| `canada-ca-bilingual-audit` | English and French parity, link language, the language toggle and active offer, outdated content, French clarity, page by page or across a section. |
 | `canada-ca-ai-answer-check` | Whether people asking AI tools about the topic are likely to get a correct answer from the page. |
-| `canada-ca-accessibility` | WCAG 2.1 AA: automated scan, contrast and code checks, and a hands-on test script. |
+| `canada-ca-accessibility` | WCAG 2.1 AA, with the new WCAG 2.2 criteria flagged as not yet required: automated scan, contrast and code checks, and a hands-on test script. |
 | `canada-ca-feedback-analyst` | Measured theme analysis of GC Feedback comments, when an export is provided, with topics by page for a section. |
 
 All skills share one severity scale (Critical, Major, Minor) and confidence tags

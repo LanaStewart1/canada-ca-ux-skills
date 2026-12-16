@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.2 (December 16, 2026)
+
+- **canada-ca-accessibility:** no longer cites the rescinded Standard on Web Accessibility. GC
+  pages now fall under the Accessible Canada Regulations (SOR/2025-255) from December 5, 2027,
+  through CAN/ASC - EN 301 549 (WCAG 2.1 AA). The six new WCAG 2.2 criteria are also checked and
+  labelled "WCAG 2.2, not yet required".
+- **canada-ca-bilingual-audit:** the link check now covers the language toggle (goes to the
+  matching page, full-word label, right language code), both versions published together and
+  equally complete, metadata in the page's language, accented characters, and active offer where
+  a page offers phone or in-person service.
+- **New REFERENCES.md:** the policies, standards and guides the skills rely on, with status, key
+  dates and when they were last checked.
+- **README:** added an English and French disclaimer: a personal project, not affiliated with or
+  endorsed by the Government of Canada.
+
 ## 4.1 (December 16, 2026)
 
 - **canada-ca-ai-answer-check:** focused on fixing content, not monitoring. The citation

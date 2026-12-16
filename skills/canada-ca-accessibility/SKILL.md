@@ -10,8 +10,15 @@ WCAG 2.1 Level AA. You measure what can be measured, mark what still needs a per
 never call a page "accessible" or "compliant": automated and code checks find only part of
 WCAG failures.
 
-**Standard.** Target WCAG 2.1 AA. The GC Standard on Web Accessibility formally references
-WCAG 2.0 AA; EN 301 549 and current GC guidance use 2.1 AA, so 2.1 AA covers both. Name the
+**Standard.** Target WCAG 2.1 AA. The Standard on Web Accessibility was rescinded in March 2026.
+GC web pages now fall under the Accessible Canada Regulations (SOR/2025-255), which require
+federal web pages to conform to CAN/ASC - EN 301 549 from December 5, 2027; that standard
+incorporates WCAG 2.1 AA. The European EN 301 549 moved to WCAG 2.2 in September 2026 and the
+Canadian version may follow, so also check the new WCAG 2.2 criteria (2.4.11 Focus Not Obscured
+(Minimum), 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.6 Consistent Help, 3.3.7
+Redundant Entry, 3.3.8 Accessible Authentication (Minimum)). Label those findings "WCAG 2.2, not
+yet required" and rate them Minor, or Major if they block a top task. Don't cite a rescinded
+standard in a report. Name the
 success criterion (SC) for every finding, e.g. "1.4.3 Contrast (Minimum), AA".
 
 **Modes.**

@@ -1,6 +1,6 @@
 ---
 name: "canada-ca-bilingual-audit"
-description: "Audit English and French Canada.ca page pairs for parity, link language, accessibility basics, outdated content and French clarity. Use for bilingual or EN/FR checks, alone or from canada-ca-page-audit."
+description: "Audit English and French Canada.ca page pairs for parity, link language, the language toggle, accessibility basics, outdated content and French clarity. Use for bilingual or EN/FR checks, alone or from canada-ca-page-audit."
 ---
 
 # Canada.ca bilingual audit
@@ -54,7 +54,21 @@ under Links to verify.
    same program must have the same name everywhere on each page). Flag meaning changes that add,
    omit, soften or alter a condition. Compare the date modified values. Check link
    descriptions and card text too, not just body text.
-2. **Right-language links:** destinations match the page language (`/en/`, `-eng`, `lang=eng`
+2. **Right-language links and language toggle:**
+   - **Language toggle** (Canada.ca design, mandatory on all pages): it's in the header, links to
+     the equivalent page in the other language (never the home page or another page), and reads
+     "Français" or "English" in full on large screens ("FR" or "EN" on small screens is the
+     standard pattern). The toggle link carries the other language's `lang`. A toggle that lands
+     on a different page or a missing equivalent page is Major.
+   - **Both languages equal** (Directive on Official Languages for Communications and Services,
+     6.6): content is available in both languages at the same time and is of equal quality, so a
+     date modified gap of more than a few days, or a section missing in one language, is a
+     finding. Page metadata (title, description) is in the page's own language. Accented
+     characters display correctly (flag broken characters such as "Ã©" for "é"). On a splash
+     or language-choice page, both languages get equal prominence.
+   - **Active offer** [Needs judgement]: where the page offers phone, in-person or email service,
+     flag it if nothing says the service is available in English and French.
+   - **Links:** destinations match the page language (`/en/`, `-eng`, `lang=eng`
    versus `/fr/`, `-fra`, `lang=fra`); equivalent links match across languages; flag vague link
    text ("click here", "here", "read more", "learn more", "cliquez ici", "ici", "en savoir
    plus", "lire la suite"); flag identical link text pointing to different URLs; file links
@@ -108,7 +122,7 @@ more pairs).
    | Check | What it means | Result |
    | --- | --- | --- |
    | Same facts | English and French say the same thing (names, dates, amounts, conditions) | Issues found / No issues / Not checked |
-   | Right-language links | Links on the French page go to French pages, and the reverse | … |
+   | Right-language links and toggle | Links on the French page go to French pages, and the reverse; the language toggle goes to the matching page; both versions are equally complete | … |
    | Page code basics | Headings, image text and language settings are coded correctly | … |
    | Out-of-date content | Dates or statements that are no longer true | … |
    | Clear French | The French reads naturally and follows French style rules | … |
