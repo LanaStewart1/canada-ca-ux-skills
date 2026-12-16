@@ -8,9 +8,7 @@ description: "Check whether people who ask ChatGPT, Copilot (the assistant or Bi
 This check answers one question: **if someone asks an AI tool about this topic and it answers
 from our page, will they get the right answer?**
 
-It breaks that into three checks, each answered **Yes**, **Partly** or **No**. Call them
-"checks" everywhere in the report, never "questions", so they aren't mistaken for the questions
-people ask (Step 1b):
+It breaks that into three checks, each answered **Yes**, **Partly** or **No**. 
 
 1. **Can AI tools find the page?**
 2. **Is there a clear answer to copy?**
