@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1 (December 16, 2026)
+
+- **canada-ca-ai-answer-check:** focused on fixing content, not monitoring. The citation
+  monitor is no longer a source of questions. The test plan is replaced by "Questions for spot
+  checks": the 3 most frequent questions people asked, worded as they asked them, for an
+  optional before-and-after look in an AI tool. Removed the instruction to always call the
+  three checks "checks".
+
 ## 4.0 (December 16, 2026)
 
 - **canada-ca-ai-answer-check:** now built around the questions people ask. A new step lists

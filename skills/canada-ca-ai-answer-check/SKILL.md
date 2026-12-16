@@ -1,6 +1,6 @@
 ---
 name: "canada-ca-ai-answer-check"
-description: "Check whether people who ask ChatGPT, Copilot (the assistant or Bing's AI search), Gemini or Claude about a Canada.ca page's topic are likely to get a correct answer from it, with plain fixes and a before/after test."
+description: "Check whether people who ask ChatGPT, Copilot (the assistant or Bing's AI search), Gemini or Claude about a Canada.ca page's topic are likely to get a correct answer from it, with plain fixes and the top questions to spot-check."
 ---
 
 # Canada.ca AI answer check
@@ -8,16 +8,16 @@ description: "Check whether people who ask ChatGPT, Copilot (the assistant or Bi
 This check answers one question: **if someone asks an AI tool about this topic and it answers
 from our page, will they get the right answer?**
 
-It breaks that into three checks, each answered **Yes**, **Partly** or **No**. 
+It breaks that into three checks, each answered **Yes**, **Partly** or **No**.
 
 1. **Can AI tools find the page?**
 2. **Is there a clear answer to copy?**
 3. **Will they repeat it correctly?**
 
 Recommend only changes that also help people reading the page and follow the Canada.ca Content
-Style Guide. Every recommendation comes with a test the user can run in their AI citation monitor.
-Research on what AI tools cite is still early, so treat each recommendation as a likely
-improvement until the monitor confirms it.
+Style Guide. The aim is better content, not monitoring: this check looks at our own pages, not at
+other sites or at AI tools over time. Research on what AI tools cite is still early, so treat each
+recommendation as a likely improvement.
 
 Write everything in plain language for web advisors and managers. Don't use terms like
 "retrieval", "GEO" or "RAG". Say "hidden FAQ data" or "structured data (hidden code that
@@ -28,8 +28,7 @@ describes the page to search engines)" rather than "JSON-LD", at least the first
 ## Inputs
 
 - **Required:** a page URL, or the page snapshot from canada-ca-page-audit
-- **Helpful:** the citation monitor's questions for this page and its latest results; site search
-  terms; GC Feedback themes; the job-stories-writer task list
+- **Helpful:** GC Feedback comments or themes; site search terms; the job-stories-writer task list
 
 The question list (Step 1b) is the heart of this check: the page is judged on whether it answers
 the questions people actually ask.
@@ -57,8 +56,7 @@ Use real questions first, in this order:
    question and keep the comment beside it ("Looking for a downloadable" → "Is there a printable
    version?"). Keep French comments in French.
 2. **Site search terms** started from the page.
-3. **Citation monitor questions** for the page.
-4. **Job stories** from job-stories-writer.
+3. **Job stories** from job-stories-writer.
 
 Then, for the 3 to 5 most frequent questions, add the follow-up questions a full answer needs:
 who qualifies, how much or how many, when or how long, how to do it, and what to do if it goes
@@ -89,7 +87,7 @@ Look for:
 - **Text in the page:** the key facts are written in the page itself, not only in a PDF, an image,
   or content that loads later.
 - **People's words:** the title, heading and intro use the words people actually ask with (from
-  monitor questions or site search), not only the program's official name. This helps readers
+  GC Feedback or site search), not only the program's official name. This helps readers
   and Canada.ca site search. Google says its AI features understand synonyms and don't need
   pages rewritten for AI, so don't rate a missing everyday term above Minor on search grounds
   alone.
@@ -169,28 +167,12 @@ Tag each finding:
 
 ---
 
-## Step 3: Test plan
+## Step 3: Questions for spot checks
 
-For the top 3 findings, give a test the user can run in the AI citation monitor. Use questions
-from the Step 1b list, real ones first:
-
-| What we're fixing | Question to ask the AI tools | Before the fix, record | After the fix, it worked if |
-| --- | --- | --- | --- |
-
-- Run each question several times on each platform before the fix. Record which platforms cite
-  the page and whether the answer matches the page.
-- Re-run after the fix is published and the page has had a few weeks to be re-read by search and
-  AI tools (say when the page was updated).
-- Results vary between runs and platforms, so compare patterns, not single answers.
-- Treat Microsoft as two platforms: Copilot the assistant (the Copilot app and Microsoft 365
-  Copilot, the AI tool most GC staff can use) and the AI answers in Bing search (called Copilot
-  Search, AI Mode or AI Overviews, depending on the test Microsoft is running). They can cite
-  different pages. Test both when the monitor supports it, and record the name shown on screen
-  with the test date, since Microsoft is still changing it.
-- For Google, also compare the page in Search Console's Generative AI performance report, for
-  the same weeks before and after. It's Google's own data on how the page shows in AI features;
-  name it as a second source beside the monitor. Don't rely on third-party tools that claim to
-  see Google's ranking or AI systems: none can.
+List the 3 most frequent real questions from the Step 1b list (never follow-up or proposed
+ones), worded as people asked them, with how often each was asked. The user may ask them in an
+AI tool before and after a fix. Don't add a test procedure, platforms to cover or results to
+record.
 
 ---
 
@@ -220,12 +202,12 @@ from the Step 1b list, real ones first:
    page-specific detail (that's in What to fix). End with one line naming the categories where
    no issues were found.
 4. **Questions people ask:** a table of the Step 1b list: Question · Source (GC Feedback, site
-   search, monitor, job story, follow-up, proposed) · How often, if known · Answered? (Yes / On a
+   search, job story, follow-up, proposed) · How often, if known · Answered? (Yes / On a
    linked page / Partly / No) · Where. Unanswered questions first, then partly answered. Add one
    line above the table saying the counts overlap.
 5. **What to fix:** a table: What an AI tool might tell people · How serious · Evidence from the
    page · Fix · Confidence. Most serious first. Cite the Style Guide section where it applies.
-6. **Test plan** (Step 3).
+6. **Questions for spot checks** (Step 3): a numbered list of 3.
 
 When called from canada-ca-page-audit, return this as Appendix F ("AI answer check") and send
 Critical and Major findings to the audit's merge step.
@@ -233,5 +215,5 @@ Critical and Major findings to the audit's merge step.
 ## Rules
 
 - Base every finding on the captured page and files. Never claim how a specific AI platform
-  finds or ranks content unless the user's monitor results show it.
+  finds or ranks content unless results the user shares show it.
 - Never invent page content, test results or effect sizes.
