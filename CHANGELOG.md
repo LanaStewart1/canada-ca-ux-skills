@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.0 (December 16, 2026)
+
+- **canada-ca-ai-answer-check:** now built around the questions people ask. A new step lists
+  them from GC Feedback, site search, the citation monitor and job stories, adds the follow-up
+  questions a full answer needs, and counts how often each was asked (noting that counts
+  overlap). The completeness check runs against that list, with a new Partly answer. The report
+  is reordered: one-line answer, the three checks (renamed from "questions" so they aren't
+  confused with people's questions), a new Overall issues list in eight fixed categories so
+  pages can be compared, Questions people ask, What to fix, and Test plan. The robots.txt
+  section is folded into Technical access. Microsoft is now tested as two platforms: Copilot
+  the assistant and the AI answers in Bing search.
+- **canada-ca-feedback-analyst (FB-SUM-001 v1.14):** for exports covering several pages, it
+  records a page for every comment (grouped by URL), adds per-page rows to the Dataset Summary,
+  a Pages column and a theme-by-page table to the Issue Summary Table, and labels each quote
+  with its page. Representative comments now go one per line instead of being run together
+  with ` || `.
+
 ## 3.1 (November 23, 2026)
 
 - **All skills:** the confidence tag [Seen] is now [Confirmed], so it reads plainly in reports.

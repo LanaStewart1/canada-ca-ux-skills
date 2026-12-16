@@ -7,10 +7,10 @@ description: "Use this skill whenever the user provides user feedback, comments,
 Title: Feedback summary and theme analysis
 Owner: Canada.ca Experience Office
 Prompt ID: FB-SUM-001
-Version: 1.12
+Version: 1.14
 Sensitivity: Unclassified
 Human Review Required: Yes
-Last Updated: 2026-11-05
+Last Updated: 2026-12-16
 Change in 1.5: counts are produced by labelling each comment by ID and counting with code, never estimated by the model; added validation status and an approximate mode.
 Change in 1.6: added Codebook mode with the general GC Feedback taxonomy v1.2 (Task × Issue type), theme maturity statuses following validation-first thematic measurement, and coding in any language.
 Change in 1.7: codebook v1.3 (appointments are Apply, a jurisdiction test for scope, redirect flags), personal health details excluded, and comments suggesting risk to someone flagged separately.
@@ -19,6 +19,8 @@ Change in 1.9: codebook v1.5 after the first blind validation (passport renewal,
 Change in 1.10: codebook v1.6 adds a channel churn flag (another channel used for help, or because the online path failed), counted across all tasks.
 Change in 1.11: codebook v1.7 after the second blind batch (passport renewal): when a comment says what the site did (bounced out, won't move to the next step, kicked out), it's Technical error, not Unable to complete online; Apply and Can't find are Trusted on program information and application pages.
 Change in 1.12: codebook v1.8: on report and publication pages a one-word topic is Learn, with the topic in `detail`; a `topic` column for sections of several pages.
+Change in 1.13: comments from several pages: a page for every comment (grouped by URL), per-page rows in the Dataset Summary, a `Pages` column in the Issue Summary Table, a theme-by-page cross-table, and page labels on representative comments.
+Change in 1.14: representative comments go one per line (bullets in a doc or spreadsheet cell, `<br>` in a markdown table) instead of being run together with ` || `.
 ---
 
 # Role
@@ -97,6 +99,33 @@ Do not over-interpret intent.
 
 ---
 
+# Comments from several pages
+
+When the export holds comments from more than one page (more than one value in the URL
+column), where an issue happens matters as much as what it is. The same theme can belong to
+different page owners, and a theme concentrated on one page usually points to that page.
+
+- **Page per comment:** record a short page name for each comment in the coding table
+  (`page` column). Group by URL, not title: a page's title can change during the period.
+- **Dataset Summary:** add one row per page, `Comments analyzed — <page name>`, largest first.
+- **Issue Summary Table:** add a `Pages` column after Number of Comments, listing each page
+  with that theme's count, largest first (for example "Get prepared 16 · Emergency kits 9 ·
+  Make a plan 5").
+- **Cross-table:** under the Issue Summary Table, add a theme-by-page table of counts with row
+  and column totals. Then, in one or two sentences, name any theme with 60% or more of its
+  comments on one page, and any page whose top theme differs from the overall top theme.
+  Describe only; no recommendations.
+- **Representative comments:** put the page in square brackets after each quote, outside the
+  quotation marks: "Where's the list" [Emergency kits].
+- **Counts:** all per-page counts come from the coding table with code, and each theme's
+  per-page counts must sum to its total.
+- **Codebook mode:** the per-page Share columns under Codebook Results already apply; add the
+  same cross-table for Task by page.
+
+With comments from a single page, skip all of this.
+
+---
+
 # Counting Method
 
 A language model reading many comments at once does not reliably give every comment equal
@@ -118,7 +147,7 @@ estimated or added up by the model.
    memory or estimation.
 6. **Pick representative comments** from the labels table for each theme, copied exactly from the
    source.
-7. **Save the coding table** (CSV or spreadsheet: comment ID, theme, excluded, reason, and the
+7. **Save the coding table** (CSV or spreadsheet: comment ID, page, theme, excluded, reason, and the
    comment text unless excluded for sensitive information) and give it to the user with the
    report, so anyone can check or re-code it.
 
@@ -408,6 +437,7 @@ Before producing results, verify:
 - No comment appears in multiple themes
 - Theme counts sum to the total comments analyzed (checked with code in measured mode)
 - Every comment ID appears exactly once in the coding table (measured mode)
+- With several pages, each theme's per-page counts sum to its total (checked with code)
 - Representative comments accurately reflect assigned themes
 
 If validation cannot be completed:
@@ -423,11 +453,11 @@ Follow this process in order:
 
 1. Determine output language based on the language of the request
 2. Choose the counting mode: measured if code execution is available, otherwise approximate
-3. Load the comments and give each one an ID
+3. Load the comments, give each one an ID, and record its page (grouped by URL)
 4. Review the comments and draft theme definitions
 5. Label each comment individually, in batches of 50 or fewer
 6. Check with code that every ID is labelled exactly once
-7. Count comments per theme with code
+7. Count comments per theme with code, and per theme and page when there are several pages
 8. Select representative comments
 9. Validate totals, and compare with a human-coded sample if provided
 10. Produce the final output and the coding table
@@ -448,7 +478,7 @@ file alongside the report.
 
 **Codebook Results** (Codebook mode only) has two tables. Each has the columns `Task` (or
 `Issue type`) · `Comments` · `Share` · `Status` · `Representative Comments`, in priority
-order, with 2–3 verbatim comments per row separated by ` || `. Under them, list the top
+order, with 2–3 verbatim comments per row, one per line (as in the Issue Summary Table). Under them, list the top
 `detail` values for Looking for something this service doesn't offer and for Learn about a
 program or rule. When several pages or services are coded together, add one column per page to
 the Share figures so they can be compared. The coding table for Codebook mode has the columns
@@ -492,6 +522,9 @@ Provide:
 
 If comments were excluded, briefly explain why.
 
+When comments come from several pages, add the per-page rows described under Comments from
+several pages.
+
 ---
 
 # Issue Summary Table
@@ -501,6 +534,10 @@ Use exactly this structure:
 | # | User task | Description of pain point | Number of Comments | Representative Comments | Observed User Impact |
 |---|---|---|---|---|---|
 
+When comments come from several pages, add the `Pages` column after Number of Comments and
+the theme-by-page cross-table below the table (see Comments from several pages). Both are
+part of this section, not separate sections.
+
 Requirements:
 
 - In measured mode, Number of Comments is the count from the coding table
@@ -508,7 +545,9 @@ Requirements:
 - Include 2–5 verbatim comments per theme (when available)
 - Copy comments exactly as written
 - Do not paraphrase
-- Separate comments using: ` || `
+- Put each comment on its own line so they can be read one at a time: a bulleted list inside
+  the cell in a doc or spreadsheet, or `<br>` between comments in a markdown table. Never run
+  comments together on one line with separators such as ` || `
 
 Do NOT include:
 
