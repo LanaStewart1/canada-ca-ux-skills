@@ -122,6 +122,13 @@ For French content, also open the Guide de rédaction and apply its French-speci
   report it. Still report no H1, more than two, or two on a single standalone page.
   Publication or program titles rarely make good page titles. Metadata description: one or two
   short sentences, not a keyword list.
+  **Before suggesting a new title or H1, check what inherits it.** In Canada.ca AEM, child pages
+  take their breadcrumb label from the parent page's title by default (a custom breadcrumb label
+  can override it), and in a multi-page set the program name repeats as the top stacked H1 on
+  every page. Open a child page and show how the change would look in its breadcrumb and stacked
+  H1. A descriptive program name often helps most in the stacked H1, because people land on
+  child pages from search and it is the only label saying which program the page is about. If a
+  longer name would crowd the breadcrumb, suggest a short custom breadcrumb label.
 - **5.2** Lists: aim for seven items or fewer; parallel grammar; positive items. A lead-in
   sentence when it clarifies the relationship (say "all" or "one or more"). Numbered lists for
   steps, order, ranking. One idea per bullet. Alphabetical order only when it's the most logical.

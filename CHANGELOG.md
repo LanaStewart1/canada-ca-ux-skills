@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3 (December 18, 2026)
+
+- **canada-ca-writer:** before suggesting a new page title or H1, the skill now checks what
+  inherits it. In AEM, child pages show the parent's title in their breadcrumb by default and
+  repeat the program name as their stacked H1. The skill shows the effect on a child page, and
+  suggests a custom breadcrumb label if a longer name would crowd the breadcrumb.
+- **canada-ca-seo:** the same inheritance check before proposing a page title.
+
 ## 4.2 (December 16, 2026)
 
 - **canada-ca-accessibility:** no longer cites the rescinded Standard on Web Accessibility. GC

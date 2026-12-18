@@ -39,6 +39,7 @@ Output all four elements below. Follow the rules strictly.
   - `Contact Agriculture Canada` not `Contact us`
   - `Study permit: How to apply` not `How to apply`
 - AEM auto-appends `- Canada.ca`; do not add it yourself unless the page is outside AEM.
+- Check inheritance before proposing a title. In Canada.ca AEM, child pages take their breadcrumb label from the parent page's title by default, and a custom breadcrumb label can override it. If the page has child pages, show the impact on their breadcrumb and stacked H1, and suggest a short custom breadcrumb label if a longer title would crowd the breadcrumb.
 
 ### `<meta name="description">`
 
